@@ -1,0 +1,695 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+:root {
+  --fs-black: #0D0D0D;
+  --fs-white: #FAF9F6;
+  --fs-gold: #C9A84C;
+  --fs-rose: #D4789A;
+  --fs-muted: #888;
+  --fs-border: rgba(0,0,0,0.08);
+  --fs-surface: #F5F3EF;
+  --fs-tag: #1A1A1A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.fs-root { font-family: 'DM Sans', sans-serif; background: var(--fs-white); color: var(--fs-black); min-height: 100vh; }
+.fs-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; border-bottom: 0.5px solid var(--fs-border); background: #fff; position: sticky; top: 0; z-index: 10; }
+.fs-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+.fs-logo span { color: var(--fs-gold); }
+.fs-nav-links { display: flex; gap: 1.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; }
+.fs-nav-links a { text-decoration: none; color: var(--fs-black); opacity: 0.7; cursor: pointer; transition: opacity .2s; }
+.fs-nav-links a:hover { opacity: 1; }
+.fs-nav-icons { display: flex; gap: 1rem; align-items: center; }
+.fs-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 0.5px solid var(--fs-border); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; position: relative; }
+.fs-badge { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; background: var(--fs-gold); border-radius: 50%; font-size: 9px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.fs-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+.fs-hero-left { background: var(--fs-black); padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+.fs-hero-eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--fs-gold); text-transform: uppercase; margin-bottom: 1rem; }
+.fs-hero-h1 { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.15; color: #fff; margin-bottom: 1.25rem; }
+.fs-hero-h1 em { color: var(--fs-gold); font-style: italic; }
+.fs-hero-sub { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 2rem; max-width: 340px; }
+.fs-btn-row { display: flex; gap: 12px; }
+.fs-btn { padding: 11px 24px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; cursor: pointer; border: none; }
+.fs-btn-gold { background: var(--fs-gold); color: #fff; }
+.fs-btn-outline { background: transparent; color: #fff; border: 0.5px solid rgba(255,255,255,0.3); }
+.fs-hero-right { background: linear-gradient(135deg, #E8D5C4 0%, #D4A5B5 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.fs-hero-img-placeholder { width: 180px; height: 260px; background: rgba(255,255,255,0.25); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 48px; border: 0.5px solid rgba(255,255,255,0.4); }
+.fs-hero-tag { position: absolute; top: 1.5rem; right: 1.5rem; background: #fff; padding: 8px 14px; border-radius: 2px; font-size: 12px; font-weight: 500; }
+.fs-offer-strip { background: var(--fs-gold); padding: 10px; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #fff; }
+.fs-section { padding: 2.5rem 2rem; }
+.fs-section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+.fs-section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+.fs-see-all { font-size: 12px; color: var(--fs-gold); cursor: pointer; letter-spacing: 0.5px; }
+.fs-cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.fs-cat { background: var(--fs-surface); border-radius: 4px; padding: 1rem 0.5rem; text-align: center; cursor: pointer; transition: transform .2s; border: 0.5px solid transparent; }
+.fs-cat:hover { border-color: var(--fs-gold); }
+.fs-cat-icon { font-size: 24px; margin-bottom: 6px; }
+.fs-cat-name { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; color: var(--fs-black); }
+.fs-products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fs-product-card { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; overflow: hidden; cursor: pointer; }
+.fs-product-img { height: 180px; background: var(--fs-surface); display: flex; align-items: center; justify-content: center; font-size: 36px; position: relative; }
+.fs-wishlist-btn { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 0.5px solid var(--fs-border); cursor: pointer; }
+.fs-product-info { padding: 12px; }
+.fs-product-brand { font-size: 10px; color: var(--fs-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.fs-product-name { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+.fs-product-price-row { display: flex; align-items: center; gap: 8px; }
+.fs-price { font-size: 15px; font-weight: 700; color: var(--fs-black); }
+.fs-price-old { font-size: 12px; color: var(--fs-muted); text-decoration: line-through; }
+.fs-discount { font-size: 11px; color: #2A7C3F; font-weight: 500; }
+.fs-stars { font-size: 11px; color: var(--fs-gold); margin-top: 4px; }
+.fs-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fs-cart-panel, .fs-wishlist-panel { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.25rem; }
+.fs-panel-title { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 0.5px solid var(--fs-border); }
+.fs-cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--fs-border); align-items: center; }
+.fs-cart-thumb { width: 52px; height: 60px; background: var(--fs-surface); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.fs-cart-details { flex: 1; }
+.fs-cart-name { font-size: 13px; font-weight: 500; }
+.fs-cart-meta { font-size: 11px; color: var(--fs-muted); margin-top: 2px; }
+.fs-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.fs-qty-btn { width: 22px; height: 22px; border: 0.5px solid var(--fs-border); background: #fff; border-radius: 2px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.fs-qty-num { font-size: 13px; font-weight: 500; }
+.fs-cart-price { font-size: 14px; font-weight: 700; }
+.fs-cart-total { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 0.5px solid var(--fs-border); }
+.fs-total-label { font-size: 13px; color: var(--fs-muted); }
+.fs-total-amount { font-size: 18px; font-weight: 700; }
+.fs-btn-full { width: 100%; padding: 12px; background: var(--fs-black); color: #fff; border: none; border-radius: 2px; font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 12px; letter-spacing: 0.5px; }
+.fs-payment-panel { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.25rem; }
+.fs-pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1rem 0; }
+.fs-pay-method { border: 0.5px solid var(--fs-border); border-radius: 3px; padding: 10px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 500; }
+.fs-pay-method.active { border-color: var(--fs-gold); background: #FDF8EE; }
+.fs-pay-icon { font-size: 20px; margin-bottom: 4px; }
+.fs-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.fs-input { width: 100%; padding: 9px 12px; border: 0.5px solid var(--fs-border); border-radius: 3px; font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--fs-surface); color: var(--fs-black); }
+.fs-input::placeholder { color: var(--fs-muted); }
+.fs-input:focus { outline: none; border-color: var(--fs-gold); }
+.fs-order-steps { display: flex; align-items: center; margin: 1rem 0 1.5rem; }
+.fs-step { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.fs-step-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 2px solid var(--fs-border); background: #fff; }
+.fs-step-dot.done { background: var(--fs-gold); border-color: var(--fs-gold); color: #fff; }
+.fs-step-dot.active { border-color: var(--fs-black); background: var(--fs-black); color: #fff; }
+.fs-step-label { font-size: 10px; color: var(--fs-muted); margin-top: 4px; text-align: center; }
+.fs-step-line { flex: 1; height: 1px; background: var(--fs-border); margin-top: -18px; }
+.fs-step-line.done { background: var(--fs-gold); }
+.fs-order-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--fs-border); font-size: 13px; }
+.fs-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fs-review-card { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1rem; }
+.fs-reviewer { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.fs-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--fs-surface); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+.fs-reviewer-name { font-size: 13px; font-weight: 500; }
+.fs-reviewer-date { font-size: 11px; color: var(--fs-muted); }
+.fs-review-text { font-size: 12px; color: #555; line-height: 1.6; }
+.fs-profile-grid { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+.fs-profile-sidebar { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.5rem 1rem; text-align: center; }
+.fs-profile-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #E8D5C4, #D4A5B5); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.fs-profile-name { font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 3px; }
+.fs-profile-email { font-size: 11px; color: var(--fs-muted); margin-bottom: 1rem; }
+.fs-profile-stat { font-size: 11px; color: var(--fs-muted); padding: 6px 0; border-top: 0.5px solid var(--fs-border); }
+.fs-profile-stat strong { color: var(--fs-black); }
+.fs-profile-content { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.25rem; }
+.fs-settings-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 0.5px solid var(--fs-border); }
+.fs-settings-label { font-size: 13px; font-weight: 500; }
+.fs-settings-sub { font-size: 11px; color: var(--fs-muted); margin-top: 2px; }
+.fs-toggle { width: 38px; height: 20px; background: #ddd; border-radius: 10px; position: relative; cursor: pointer; flex-shrink: 0; }
+.fs-toggle.on { background: var(--fs-gold); }
+.fs-toggle::after { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: .2s; }
+.fs-toggle.on::after { left: 20px; }
+.fs-global-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fs-global-card { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1rem; display: flex; align-items: flex-start; gap: 12px; }
+.fs-global-flag { font-size: 26px; flex-shrink: 0; }
+.fs-global-info { flex: 1; }
+.fs-global-country { font-size: 13px; font-weight: 500; }
+.fs-global-meta { font-size: 11px; color: var(--fs-muted); margin-top: 2px; }
+.fs-global-badge { font-size: 10px; padding: 2px 8px; border-radius: 2px; background: #EEF8F2; color: #2A7C3F; margin-top: 6px; display: inline-block; font-weight: 500; }
+.fs-chatbot { position: fixed; bottom: 20px; right: 20px; width: 300px; background: #fff; border: 0.5px solid var(--fs-border); border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.12); z-index: 100; }
+.fs-chatbot-header { background: var(--fs-black); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.fs-chatbot-dot { width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; }
+.fs-chatbot-name { font-size: 13px; color: #fff; font-weight: 500; }
+.fs-chatbot-sub { font-size: 11px; color: rgba(255,255,255,0.5); }
+.fs-chat-msgs { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.fs-msg { max-width: 85%; padding: 8px 11px; border-radius: 3px; font-size: 12px; line-height: 1.5; }
+.fs-msg-bot { background: var(--fs-surface); align-self: flex-start; }
+.fs-msg-user { background: var(--fs-black); color: #fff; align-self: flex-end; }
+.fs-chat-input { display: flex; border-top: 0.5px solid var(--fs-border); }
+.fs-chat-input input { flex: 1; padding: 10px 12px; border: none; font-size: 12px; font-family: 'DM Sans', sans-serif; background: #fff; color: var(--fs-black); outline: none; }
+.fs-chat-send { padding: 10px 14px; background: var(--fs-gold); color: #fff; border: none; cursor: pointer; font-size: 13px; }
+.fs-tab-bar { display: flex; border-bottom: 0.5px solid var(--fs-border); padding: 0 2rem; background: #fff; gap: 0; overflow-x: auto; }
+.fs-tab { padding: 12px 16px; font-size: 12px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; letter-spacing: 0.3px; white-space: nowrap; color: var(--fs-muted); transition: .2s; }
+.fs-tab.active { color: var(--fs-black); border-bottom-color: var(--fs-gold); }
+.fs-exchange-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fs-exchange-card { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.25rem; }
+.fs-ex-icon { font-size: 28px; margin-bottom: 8px; }
+.fs-ex-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.fs-ex-desc { font-size: 12px; color: var(--fs-muted); line-height: 1.6; margin-bottom: 1rem; }
+.fs-helpdesk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+.fs-help-card { background: var(--fs-surface); border-radius: 4px; padding: 1rem; text-align: center; cursor: pointer; border: 0.5px solid transparent; }
+.fs-help-card:hover { border-color: var(--fs-gold); }
+.fs-help-icon { font-size: 24px; margin-bottom: 8px; }
+.fs-help-title { font-size: 12px; font-weight: 500; }
+.fs-register-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fs-auth-card { background: #fff; border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.5rem; }
+.fs-auth-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 4px; }
+.fs-auth-sub { font-size: 12px; color: var(--fs-muted); margin-bottom: 1.25rem; }
+.fs-auth-label { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
+.fs-auth-input { width: 100%; padding: 10px 12px; border: 0.5px solid var(--fs-border); border-radius: 3px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--fs-black); background: var(--fs-surface); margin-bottom: 10px; outline: none; }
+.fs-auth-input:focus { border-color: var(--fs-gold); }
+.fs-social-btns { display: flex; gap: 8px; margin-top: 12px; }
+.fs-social-btn { flex: 1; padding: 9px; border: 0.5px solid var(--fs-border); border-radius: 3px; font-size: 12px; cursor: pointer; background: #fff; text-align: center; font-weight: 500; }
+.fs-divider { text-align: center; margin: 12px 0; font-size: 11px; color: var(--fs-muted); position: relative; }
+.fs-divider::before, .fs-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 0.5px; background: var(--fs-border); }
+.fs-divider::before { left: 0; }
+.fs-divider::after { right: 0; }
+.fs-section-bg { background: var(--fs-surface); }
+.fs-about-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.fs-about-img { height: 220px; background: linear-gradient(135deg, #E8D5C4 0%, #C9A84C33 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.fs-about-text p { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 0.75rem; }
+.fs-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 1.25rem; }
+.fs-stat-block { text-align: center; }
+.fs-stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--fs-gold); }
+.fs-stat-label { font-size: 11px; color: var(--fs-muted); margin-top: 2px; }
+.fs-services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.fs-service-card { border: 0.5px solid var(--fs-border); border-radius: 4px; padding: 1.25rem; background: #fff; }
+.fs-service-icon { font-size: 28px; margin-bottom: 10px; }
+.fs-service-title { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+.fs-service-desc { font-size: 12px; color: var(--fs-muted); line-height: 1.6; }
+.fs-offers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.fs-offer-card { background: var(--fs-black); color: #fff; border-radius: 4px; padding: 1.25rem; position: relative; overflow: hidden; }
+.fs-offer-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: var(--fs-gold); opacity: 0.08; border-radius: 50%; }
+.fs-offer-percent { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--fs-gold); }
+.fs-offer-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.fs-offer-desc { font-size: 11px; color: rgba(255,255,255,0.5); }
+.fs-offer-code { margin-top: 12px; font-size: 11px; background: rgba(255,255,255,0.08); padding: 5px 10px; border-radius: 2px; letter-spacing: 1px; display: inline-block; }
+</style>
+<h2 class="sr-only">Fashion Street — Full UI/UX mockup for an online fashion shopping website with 17 pages including home, cart, payment, chatbot, and more.</h2>
+<div class="fs-root">
+
+<div class="fs-offer-strip">✦ FREE SHIPPING ON ORDERS ABOVE ₹999 — USE CODE: STREETSTYLE ✦</div>
+
+<nav class="fs-nav">
+  <div class="fs-logo">FASHION<span>STREET</span></div>
+  <div class="fs-nav-links">
+    <a>Home</a><a>About</a><a>Services</a><a>Global</a><a>Categories</a><a>Offers</a>
+  </div>
+  <div class="fs-nav-icons">
+    <div class="fs-icon-btn">🔍</div>
+    <div class="fs-icon-btn">♡<div class="fs-badge">3</div></div>
+    <div class="fs-icon-btn">🛒<div class="fs-badge">2</div></div>
+    <div class="fs-icon-btn">👤</div>
+  </div>
+</nav>
+
+<div class="fs-tab-bar">
+  <div class="fs-tab active">1. Home</div>
+  <div class="fs-tab">2. About</div>
+  <div class="fs-tab">3. Services</div>
+  <div class="fs-tab">4. Global</div>
+  <div class="fs-tab">5. Categories</div>
+  <div class="fs-tab">6. Cart</div>
+  <div class="fs-tab">7. Wishlist</div>
+  <div class="fs-tab">8. Payment</div>
+  <div class="fs-tab">9. Order Status</div>
+  <div class="fs-tab">10. Reviews</div>
+  <div class="fs-tab">11. Profile</div>
+  <div class="fs-tab">12. Settings</div>
+  <div class="fs-tab">13. Offers</div>
+  <div class="fs-tab">14. Login</div>
+  <div class="fs-tab">15. Returns</div>
+  <div class="fs-tab">16. Help Desk</div>
+  <div class="fs-tab">17. Chatbot</div>
+</div>
+
+<div id="fs-pages">
+
+<!-- PAGE 1: HOME -->
+<div class="fs-page" id="page-0">
+  <div class="fs-hero">
+    <div class="fs-hero-left">
+      <div class="fs-hero-eyebrow">New Season 2025</div>
+      <h1 class="fs-hero-h1">Street Style,<br><em>Elevated.</em></h1>
+      <p class="fs-hero-sub">Discover curated fashion from 500+ brands. From sidewalk chic to runway looks — find your style on Fashion Street.</p>
+      <div class="fs-btn-row">
+        <button class="fs-btn fs-btn-gold">Shop Now</button>
+        <button class="fs-btn fs-btn-outline">Explore Looks</button>
+      </div>
+    </div>
+    <div class="fs-hero-right">
+      <div class="fs-hero-img-placeholder">👗</div>
+      <div class="fs-hero-tag">🔥 Trending Today</div>
+    </div>
+  </div>
+  <div class="fs-section">
+    <div class="fs-section-header">
+      <div class="fs-section-title">Shop by Category</div>
+      <div class="fs-see-all">View all →</div>
+    </div>
+    <div class="fs-cats">
+      <div class="fs-cat"><div class="fs-cat-icon">👗</div><div class="fs-cat-name">Dresses</div></div>
+      <div class="fs-cat"><div class="fs-cat-icon">👔</div><div class="fs-cat-name">Men's Wear</div></div>
+      <div class="fs-cat"><div class="fs-cat-icon">👟</div><div class="fs-cat-name">Footwear</div></div>
+      <div class="fs-cat"><div class="fs-cat-icon">👜</div><div class="fs-cat-name">Bags</div></div>
+      <div class="fs-cat"><div class="fs-cat-icon">💍</div><div class="fs-cat-name">Jewellery</div></div>
+      <div class="fs-cat"><div class="fs-cat-icon">🧢</div><div class="fs-cat-name">Accessories</div></div>
+    </div>
+  </div>
+  <div class="fs-section fs-section-bg">
+    <div class="fs-section-header">
+      <div class="fs-section-title">Trending Now</div>
+      <div class="fs-see-all">See all →</div>
+    </div>
+    <div class="fs-products">
+      <div class="fs-product-card"><div class="fs-product-img">👗<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Zara</div><div class="fs-product-name">Floral Wrap Midi Dress</div><div class="fs-product-price-row"><span class="fs-price">₹2,499</span><span class="fs-price-old">₹3,999</span><span class="fs-discount">38% off</span></div><div class="fs-stars">★★★★☆ (124)</div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">👟<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Nike</div><div class="fs-product-name">Air Max Street Runner</div><div class="fs-product-price-row"><span class="fs-price">₹7,999</span><span class="fs-price-old">₹9,500</span><span class="fs-discount">16% off</span></div><div class="fs-stars">★★★★★ (289)</div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">👜<div class="fs-wishlist-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Coach</div><div class="fs-product-name">Leather Crossbody Bag</div><div class="fs-product-price-row"><span class="fs-price">₹12,499</span><span class="fs-price-old">₹15,000</span><span class="fs-discount">17% off</span></div><div class="fs-stars">★★★★☆ (67)</div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">🧥<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">H&M</div><div class="fs-product-name">Oversized Blazer Coat</div><div class="fs-product-price-row"><span class="fs-price">₹3,299</span><span class="fs-price-old">₹4,200</span><span class="fs-discount">21% off</span></div><div class="fs-stars">★★★★☆ (53)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: ABOUT -->
+<div class="fs-page" id="page-1" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">Our Story</div>
+    <div class="fs-about-two">
+      <div class="fs-about-img">🏙️</div>
+      <div class="fs-about-text">
+        <p>Fashion Street was born from a simple belief — great style shouldn't be a privilege. Founded in 2019, we set out to bring the energy of the world's most iconic fashion streets straight to your screen.</p>
+        <p>From Mumbai's fashion lanes to Paris boulevards, we curate 500+ brands and deliver to 40+ countries. Our team of 200+ fashion enthusiasts handpicks every collection.</p>
+        <div class="fs-stat-row">
+          <div class="fs-stat-block"><div class="fs-stat-num">500+</div><div class="fs-stat-label">Brands</div></div>
+          <div class="fs-stat-block"><div class="fs-stat-num">2M+</div><div class="fs-stat-label">Customers</div></div>
+          <div class="fs-stat-block"><div class="fs-stat-num">40+</div><div class="fs-stat-label">Countries</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: SERVICES -->
+<div class="fs-page" id="page-2" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">Our Services</div></div>
+    <div class="fs-services-grid">
+      <div class="fs-service-card"><div class="fs-service-icon">🚚</div><div class="fs-service-title">Express Delivery</div><div class="fs-service-desc">Same-day delivery in 15 cities. Next-day to 100+ cities across India.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">🎁</div><div class="fs-service-title">Gift Wrapping</div><div class="fs-service-desc">Premium gift packaging with a personalised message card.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">👗</div><div class="fs-service-title">Style Consultation</div><div class="fs-service-desc">1-on-1 video session with a personal fashion stylist.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">📐</div><div class="fs-service-title">Size Guarantee</div><div class="fs-service-desc">AI-powered size recommendation with free first exchange.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">🛡️</div><div class="fs-service-title">Authenticity Seal</div><div class="fs-service-desc">Every luxury item verified and sealed with an NFC tag.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">♻️</div><div class="fs-service-title">Sustainable Fashion</div><div class="fs-service-desc">Eco-friendly brands and carbon-neutral delivery options.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">💳</div><div class="fs-service-title">Buy Now Pay Later</div><div class="fs-service-desc">0% EMI on 3, 6, 12 months via 10+ bank partners.</div></div>
+      <div class="fs-service-card"><div class="fs-service-icon">📦</div><div class="fs-service-title">Easy Returns</div><div class="fs-service-desc">30-day hassle-free returns with doorstep pickup.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: GLOBAL SERVICES -->
+<div class="fs-page" id="page-3" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">Global Services</div><div class="fs-see-all">40+ countries →</div></div>
+    <div class="fs-global-grid">
+      <div class="fs-global-card"><div class="fs-global-flag">🇮🇳</div><div class="fs-global-info"><div class="fs-global-country">India (Home Market)</div><div class="fs-global-meta">Same-day · Free above ₹999</div><div class="fs-global-badge">Fastest Delivery</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">🇬🇧</div><div class="fs-global-info"><div class="fs-global-country">United Kingdom</div><div class="fs-global-meta">3–5 days · Free above £50</div><div class="fs-global-badge">Available</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">🇺🇸</div><div class="fs-global-info"><div class="fs-global-country">United States</div><div class="fs-global-meta">4–7 days · Free above $60</div><div class="fs-global-badge">Available</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">🇦🇪</div><div class="fs-global-info"><div class="fs-global-country">UAE</div><div class="fs-global-meta">2–3 days · Free above AED 150</div><div class="fs-global-badge">Express Available</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">🇸🇬</div><div class="fs-global-info"><div class="fs-global-country">Singapore</div><div class="fs-global-meta">2–4 days · Free above SGD 80</div><div class="fs-global-badge">Available</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">🇦🇺</div><div class="fs-global-info"><div class="fs-global-country">Australia</div><div class="fs-global-meta">5–8 days · Free above AUD 100</div><div class="fs-global-badge">Available</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: CATEGORIES -->
+<div class="fs-page" id="page-4" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">All Categories</div></div>
+    <div class="fs-cats" style="grid-template-columns: repeat(4,1fr); gap:16px; margin-bottom:1.5rem">
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">👗</div><div class="fs-cat-name" style="font-size:13px">Women's Clothing</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">👔</div><div class="fs-cat-name" style="font-size:13px">Men's Wear</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">👶</div><div class="fs-cat-name" style="font-size:13px">Kids Fashion</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">👟</div><div class="fs-cat-name" style="font-size:13px">Footwear</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">👜</div><div class="fs-cat-name" style="font-size:13px">Bags & Purses</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">💍</div><div class="fs-cat-name" style="font-size:13px">Jewellery</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">🕶️</div><div class="fs-cat-name" style="font-size:13px">Eyewear</div></div>
+      <div class="fs-cat" style="padding:1.5rem"><div class="fs-cat-icon" style="font-size:32px">🧴</div><div class="fs-cat-name" style="font-size:13px">Beauty & Care</div></div>
+    </div>
+    <div class="fs-section-header"><div class="fs-section-title">New Arrivals</div></div>
+    <div class="fs-products">
+      <div class="fs-product-card"><div class="fs-product-img">👙<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Mango</div><div class="fs-product-name">Linen Co-ord Set</div><div class="fs-product-price-row"><span class="fs-price">₹4,299</span></div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">🥾<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Timberland</div><div class="fs-product-name">Ankle Boots</div><div class="fs-product-price-row"><span class="fs-price">₹8,999</span><span class="fs-price-old">₹11,000</span></div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">🧣<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Tommy</div><div class="fs-product-name">Cashmere Scarf</div><div class="fs-product-price-row"><span class="fs-price">₹1,899</span></div></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">💼<div class="fs-wishlist-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Guess</div><div class="fs-product-name">Structured Tote</div><div class="fs-product-price-row"><span class="fs-price">₹5,499</span><span class="fs-price-old">₹7,000</span><span class="fs-discount">21% off</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: CART -->
+<div class="fs-page" id="page-5" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">Shopping Cart (2 items)</div>
+    <div class="fs-two-col">
+      <div class="fs-cart-panel">
+        <div class="fs-panel-title">Your Items</div>
+        <div class="fs-cart-item"><div class="fs-cart-thumb">👗</div><div class="fs-cart-details"><div class="fs-cart-name">Floral Wrap Midi Dress</div><div class="fs-cart-meta">Size: M · Colour: Blush Pink</div><div class="fs-qty"><button class="fs-qty-btn">−</button><span class="fs-qty-num">1</span><button class="fs-qty-btn">+</button></div></div><div class="fs-cart-price">₹2,499</div></div>
+        <div class="fs-cart-item"><div class="fs-cart-thumb">👟</div><div class="fs-cart-details"><div class="fs-cart-name">Air Max Street Runner</div><div class="fs-cart-meta">Size: 8 · Colour: White/Black</div><div class="fs-qty"><button class="fs-qty-btn">−</button><span class="fs-qty-num">1</span><button class="fs-qty-btn">+</button></div></div><div class="fs-cart-price">₹7,999</div></div>
+        <div class="fs-cart-total"><span class="fs-total-label">Subtotal</span><span class="fs-total-amount">₹10,498</span></div>
+      </div>
+      <div class="fs-cart-panel">
+        <div class="fs-panel-title">Order Summary</div>
+        <div style="font-size:13px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--fs-border)"><span style="color:var(--fs-muted)">Subtotal</span><span>₹10,498</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--fs-border)"><span style="color:var(--fs-muted)">Delivery</span><span style="color:#2A7C3F">FREE</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--fs-border)"><span style="color:var(--fs-muted)">Discount (STREETSTYLE)</span><span style="color:#2A7C3F">−₹500</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="font-weight:500">Total</span><span style="font-size:18px;font-weight:700">₹9,998</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px"><input class="fs-input" placeholder="Enter coupon code" style="flex:1"><button class="fs-btn fs-btn-gold" style="padding:9px 16px;font-size:12px">Apply</button></div>
+        <button class="fs-btn-full">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: WISHLIST -->
+<div class="fs-page" id="page-6" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">Wishlist (3 saved items)</div></div>
+    <div class="fs-products">
+      <div class="fs-product-card"><div class="fs-product-img">👜<div class="fs-wishlist-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Coach</div><div class="fs-product-name">Leather Crossbody Bag</div><div class="fs-product-price-row"><span class="fs-price">₹12,499</span></div><button class="fs-btn-full" style="margin-top:8px;font-size:11px;padding:8px">Add to Cart</button></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">🧥<div class="fs-wishlist-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">H&M</div><div class="fs-product-name">Oversized Blazer Coat</div><div class="fs-product-price-row"><span class="fs-price">₹3,299</span><span class="fs-price-old">₹4,200</span></div><button class="fs-btn-full" style="margin-top:8px;font-size:11px;padding:8px">Add to Cart</button></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">💍<div class="fs-wishlist-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Accessorize</div><div class="fs-product-name">Gold Layered Necklace</div><div class="fs-product-price-row"><span class="fs-price">₹1,599</span></div><button class="fs-btn-full" style="margin-top:8px;font-size:11px;padding:8px">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: PAYMENT GATEWAY -->
+<div class="fs-page" id="page-7" style="display:none">
+  <div class="fs-section">
+    <div class="fs-two-col">
+      <div class="fs-payment-panel">
+        <div class="fs-panel-title">Payment Method</div>
+        <div class="fs-pay-methods">
+          <div class="fs-pay-method active"><div class="fs-pay-icon">💳</div>Credit Card</div>
+          <div class="fs-pay-method"><div class="fs-pay-icon">📱</div>UPI</div>
+          <div class="fs-pay-method"><div class="fs-pay-icon">🏦</div>Net Banking</div>
+          <div class="fs-pay-method"><div class="fs-pay-icon">💰</div>Wallets</div>
+          <div class="fs-pay-method"><div class="fs-pay-icon">🛒</div>Buy Now</div>
+          <div class="fs-pay-method"><div class="fs-pay-icon">📦</div>Cash on Delivery</div>
+        </div>
+        <label class="fs-auth-label">Card Number</label>
+        <input class="fs-input" placeholder="1234  5678  9012  3456">
+        <div class="fs-input-row">
+          <div><label class="fs-auth-label">Expiry</label><input class="fs-input" placeholder="MM / YY"></div>
+          <div><label class="fs-auth-label">CVV</label><input class="fs-input" placeholder="•••"></div>
+        </div>
+        <label class="fs-auth-label">Name on Card</label>
+        <input class="fs-input" placeholder="Priya Sharma">
+        <button class="fs-btn-full" style="margin-top:12px">Pay ₹9,998 Securely 🔒</button>
+        <div style="text-align:center;font-size:11px;color:var(--fs-muted);margin-top:10px">256-bit SSL encryption · RBI compliant</div>
+      </div>
+      <div>
+        <div class="fs-cart-panel" style="margin-bottom:12px">
+          <div class="fs-panel-title">Order Summary</div>
+          <div class="fs-order-item"><span>Floral Wrap Midi Dress (M)</span><span>₹2,499</span></div>
+          <div class="fs-order-item"><span>Air Max Street Runner (8)</span><span>₹7,999</span></div>
+          <div class="fs-order-item" style="font-weight:500"><span>Total</span><span>₹9,998</span></div>
+        </div>
+        <div class="fs-payment-panel" style="font-size:13px">
+          <div style="font-weight:500;margin-bottom:8px">Delivery Address</div>
+          <div style="color:var(--fs-muted);line-height:1.7;font-size:12px">Priya Sharma<br>402, Shivam Heights, Andheri West<br>Mumbai, Maharashtra — 400053<br>+91 98765 43210</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--fs-gold);cursor:pointer">Change address →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9: ORDER STATUS -->
+<div class="fs-page" id="page-8" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">Order #FS2025-08441</div>
+    <div class="fs-cart-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div><div style="font-size:12px;color:var(--fs-muted)">Placed on 2 May 2025</div><div style="font-size:13px;font-weight:500;margin-top:2px">Estimated arrival: 5 May 2025</div></div>
+        <div style="background:#EEF8F2;color:#2A7C3F;padding:6px 14px;border-radius:2px;font-size:12px;font-weight:500">In Transit</div>
+      </div>
+      <div class="fs-order-steps">
+        <div class="fs-step"><div class="fs-step-dot done">✓</div><div class="fs-step-label">Ordered</div></div>
+        <div class="fs-step-line done"></div>
+        <div class="fs-step"><div class="fs-step-dot done">✓</div><div class="fs-step-label">Confirmed</div></div>
+        <div class="fs-step-line done"></div>
+        <div class="fs-step"><div class="fs-step-dot done">✓</div><div class="fs-step-label">Packed</div></div>
+        <div class="fs-step-line done"></div>
+        <div class="fs-step"><div class="fs-step-dot active">4</div><div class="fs-step-label">In Transit</div></div>
+        <div class="fs-step-line"></div>
+        <div class="fs-step"><div class="fs-step-dot">5</div><div class="fs-step-label">Delivered</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--fs-muted);background:var(--fs-surface);padding:12px;border-radius:3px">
+        📍 Your order is currently at <strong style="color:var(--fs-black)">Delhivery Hub, Andheri East</strong> and is out for delivery.
+      </div>
+      <div class="fs-order-item" style="margin-top:1rem"><span>Floral Wrap Midi Dress (M)</span><span style="color:var(--fs-muted)">₹2,499</span></div>
+      <div class="fs-order-item"><span>Air Max Street Runner (8)</span><span style="color:var(--fs-muted)">₹7,999</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 10: REVIEWS -->
+<div class="fs-page" id="page-9" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">Customer Reviews</div></div>
+    <div style="display:flex;gap:24px;margin-bottom:2rem;align-items:center">
+      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--fs-gold)">4.7</div><div style="font-size:18px;color:var(--fs-gold)">★★★★★</div><div style="font-size:12px;color:var(--fs-muted);margin-top:4px">Based on 12,483 reviews</div></div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px"><span style="min-width:30px">5 ★</span><div style="flex:1;height:6px;background:var(--fs-surface);border-radius:3px"><div style="width:72%;height:100%;background:var(--fs-gold);border-radius:3px"></div></div><span style="color:var(--fs-muted)">72%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px"><span style="min-width:30px">4 ★</span><div style="flex:1;height:6px;background:var(--fs-surface);border-radius:3px"><div style="width:18%;height:100%;background:var(--fs-gold);border-radius:3px"></div></div><span style="color:var(--fs-muted)">18%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px"><span style="min-width:30px">3 ★</span><div style="flex:1;height:6px;background:var(--fs-surface);border-radius:3px"><div style="width:6%;height:100%;background:var(--fs-gold);border-radius:3px"></div></div><span style="color:var(--fs-muted)">6%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="min-width:30px">1–2 ★</span><div style="flex:1;height:6px;background:var(--fs-surface);border-radius:3px"><div style="width:4%;height:100%;background:#E24B4A;border-radius:3px"></div></div><span style="color:var(--fs-muted)">4%</span></div>
+      </div>
+    </div>
+    <div class="fs-reviews">
+      <div class="fs-review-card"><div class="fs-reviewer"><div class="fs-avatar" style="background:#EEF8F2;color:#2A7C3F">PS</div><div><div class="fs-reviewer-name">Priya Sharma</div><div class="fs-reviewer-date">★★★★★ · 28 Apr 2025</div></div></div><div class="fs-review-text">The wrap dress is exactly as pictured! Great quality fabric, fits perfectly. Delivery was super fast — 2 days!</div></div>
+      <div class="fs-review-card"><div class="fs-reviewer"><div class="fs-avatar" style="background:#E6F1FB;color:#185FA5">RK</div><div><div class="fs-reviewer-name">Rohit Kumar</div><div class="fs-reviewer-date">★★★★☆ · 25 Apr 2025</div></div></div><div class="fs-review-text">Excellent collection, easy checkout. The Nike shoes are authentic and packed well. Will definitely shop again.</div></div>
+      <div class="fs-review-card"><div class="fs-reviewer"><div class="fs-avatar" style="background:#FBEAF0;color:#993556">AM</div><div><div class="fs-reviewer-name">Ananya Mehta</div><div class="fs-reviewer-date">★★★★★ · 22 Apr 2025</div></div></div><div class="fs-review-text">Love the style curation on this platform. Found pieces I couldn't find elsewhere. The chatbot helped me pick the right size!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 11: USER PROFILE -->
+<div class="fs-page" id="page-10" style="display:none">
+  <div class="fs-section">
+    <div class="fs-profile-grid">
+      <div class="fs-profile-sidebar">
+        <div class="fs-profile-avatar">👩</div>
+        <div class="fs-profile-name">Priya Sharma</div>
+        <div class="fs-profile-email">priya@email.com</div>
+        <div class="fs-profile-stat"><strong>12</strong> Orders</div>
+        <div class="fs-profile-stat"><strong>3</strong> Wishlisted</div>
+        <div class="fs-profile-stat"><strong>Gold</strong> Member</div>
+        <div class="fs-profile-stat"><strong>2,400</strong> Style Points</div>
+        <button class="fs-btn-full" style="margin-top:12px;font-size:11px">Edit Profile</button>
+      </div>
+      <div class="fs-profile-content">
+        <div class="fs-panel-title">Recent Orders</div>
+        <div class="fs-order-item"><div><div style="font-size:13px;font-weight:500">#FS2025-08441</div><div style="font-size:11px;color:var(--fs-muted)">2 May 2025 · 2 items</div></div><div style="background:#EEF8F2;color:#2A7C3F;padding:4px 10px;border-radius:2px;font-size:11px;font-weight:500">In Transit</div></div>
+        <div class="fs-order-item"><div><div style="font-size:13px;font-weight:500">#FS2025-07202</div><div style="font-size:11px;color:var(--fs-muted)">14 Apr 2025 · 1 item</div></div><div style="background:#E6F1FB;color:#185FA5;padding:4px 10px;border-radius:2px;font-size:11px;font-weight:500">Delivered</div></div>
+        <div class="fs-order-item"><div><div style="font-size:13px;font-weight:500">#FS2025-05810</div><div style="font-size:11px;color:var(--fs-muted)">28 Mar 2025 · 3 items</div></div><div style="background:#E6F1FB;color:#185FA5;padding:4px 10px;border-radius:2px;font-size:11px;font-weight:500">Delivered</div></div>
+        <div class="fs-panel-title" style="margin-top:1.5rem">Saved Addresses</div>
+        <div style="font-size:13px;color:#555;background:var(--fs-surface);padding:12px;border-radius:3px;line-height:1.7;margin-top:0.5rem">🏠 Home — 402, Shivam Heights, Andheri West, Mumbai 400053<br><span style="font-size:11px;color:var(--fs-gold);cursor:pointer">+ Add new address</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 12: ACCOUNT SETTINGS -->
+<div class="fs-page" id="page-11" style="display:none">
+  <div class="fs-section">
+    <div class="fs-profile-grid">
+      <div class="fs-profile-sidebar">
+        <div class="fs-profile-avatar">👩</div>
+        <div class="fs-profile-name">Priya Sharma</div>
+        <div class="fs-profile-email">priya@email.com</div>
+        <div style="margin-top:1rem;font-size:12px;text-align:left">
+          <div style="padding:8px 0;cursor:pointer;font-weight:500;border-bottom:0.5px solid var(--fs-border)">Account Settings</div>
+          <div style="padding:8px 0;cursor:pointer;color:var(--fs-muted);border-bottom:0.5px solid var(--fs-border)">Notifications</div>
+          <div style="padding:8px 0;cursor:pointer;color:var(--fs-muted);border-bottom:0.5px solid var(--fs-border)">Privacy</div>
+          <div style="padding:8px 0;cursor:pointer;color:var(--fs-muted)">Logout</div>
+        </div>
+      </div>
+      <div class="fs-profile-content">
+        <div class="fs-panel-title">Account Settings</div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">Email Notifications</div><div class="fs-settings-sub">Order updates and promotions</div></div><div class="fs-toggle on"></div></div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">SMS Alerts</div><div class="fs-settings-sub">Delivery and shipping updates</div></div><div class="fs-toggle on"></div></div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">Two-Factor Authentication</div><div class="fs-settings-sub">Extra security on login</div></div><div class="fs-toggle"></div></div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">Personalised Recommendations</div><div class="fs-settings-sub">AI style suggestions based on history</div></div><div class="fs-toggle on"></div></div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">Dark Mode</div><div class="fs-settings-sub">Easier on the eyes at night</div></div><div class="fs-toggle"></div></div>
+        <div class="fs-settings-row"><div><div class="fs-settings-label">Language</div></div><select class="fs-input" style="width:140px;padding:6px 10px">English<option>हिन्दी</option><option>தமிழ்</option></select></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 13: OFFERS -->
+<div class="fs-page" id="page-12" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-header"><div class="fs-section-title">Deals & Offers</div></div>
+    <div class="fs-offers-grid" style="margin-bottom:1.5rem">
+      <div class="fs-offer-card"><div class="fs-offer-percent">40%</div><div class="fs-offer-title">End of Season Sale</div><div class="fs-offer-desc">On all summer dresses and co-ords</div><div class="fs-offer-code">USE: SEASON40</div></div>
+      <div class="fs-offer-card"><div class="fs-offer-percent">₹500</div><div class="fs-offer-title">First Order Discount</div><div class="fs-offer-desc">Flat ₹500 off your first purchase</div><div class="fs-offer-code">USE: WELCOME500</div></div>
+      <div class="fs-offer-card"><div class="fs-offer-percent">BOGO</div><div class="fs-offer-title">Buy 1 Get 1 Free</div><div class="fs-offer-desc">All accessories this weekend only</div><div class="fs-offer-code">USE: BOGO25</div></div>
+    </div>
+    <div class="fs-section-header"><div class="fs-section-title">Bank Offers</div></div>
+    <div class="fs-global-grid">
+      <div class="fs-global-card"><div class="fs-global-flag">🏦</div><div class="fs-global-info"><div class="fs-global-country">HDFC Credit Card</div><div class="fs-global-meta">10% instant discount · Max ₹750</div><div class="fs-global-badge">Valid till 31 May</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">💳</div><div class="fs-global-info"><div class="fs-global-country">Axis Bank Flipkart</div><div class="fs-global-meta">5% cashback · Min ₹2000</div><div class="fs-global-badge">Valid till 15 May</div></div></div>
+      <div class="fs-global-card"><div class="fs-global-flag">📱</div><div class="fs-global-info"><div class="fs-global-country">PhonePe / GPay</div><div class="fs-global-meta">₹100 cashback above ₹1500</div><div class="fs-global-badge">Always On</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 14: REGISTER/LOGIN -->
+<div class="fs-page" id="page-13" style="display:none">
+  <div class="fs-section">
+    <div class="fs-register-grid">
+      <div class="fs-auth-card">
+        <div class="fs-auth-title">Welcome Back</div>
+        <div class="fs-auth-sub">Sign in to your Fashion Street account</div>
+        <label class="fs-auth-label">Email Address</label>
+        <input class="fs-auth-input" type="email" placeholder="priya@email.com">
+        <label class="fs-auth-label">Password</label>
+        <input class="fs-auth-input" type="password" placeholder="Enter your password">
+        <button class="fs-btn-full" style="margin-top:4px">Sign In</button>
+        <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--fs-gold);cursor:pointer">Forgot password?</div>
+        <div class="fs-divider">or continue with</div>
+        <div class="fs-social-btns"><button class="fs-social-btn">G Google</button><button class="fs-social-btn">f Facebook</button></div>
+      </div>
+      <div class="fs-auth-card">
+        <div class="fs-auth-title">Create Account</div>
+        <div class="fs-auth-sub">Join Fashion Street for exclusive access</div>
+        <div class="fs-input-row">
+          <div><label class="fs-auth-label">First Name</label><input class="fs-auth-input" placeholder="Priya"></div>
+          <div><label class="fs-auth-label">Last Name</label><input class="fs-auth-input" placeholder="Sharma"></div>
+        </div>
+        <label class="fs-auth-label">Email</label>
+        <input class="fs-auth-input" type="email" placeholder="priya@email.com">
+        <label class="fs-auth-label">Mobile Number</label>
+        <input class="fs-auth-input" placeholder="+91 98765 43210">
+        <label class="fs-auth-label">Password</label>
+        <input class="fs-auth-input" type="password" placeholder="Create a strong password">
+        <button class="fs-btn-full" style="margin-top:4px">Create My Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 15: EXCHANGE/RETURN -->
+<div class="fs-page" id="page-14" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">Exchange & Returns</div>
+    <div class="fs-exchange-grid" style="margin-bottom:1.5rem">
+      <div class="fs-exchange-card"><div class="fs-ex-icon">🔄</div><div class="fs-ex-title">Exchange</div><div class="fs-ex-desc">Wrong size or colour? Exchange for free within 30 days. We'll pick up from your door and deliver the replacement.</div><button class="fs-btn-full">Initiate Exchange</button></div>
+      <div class="fs-exchange-card"><div class="fs-ex-icon">↩️</div><div class="fs-ex-title">Return & Refund</div><div class="fs-ex-desc">Not satisfied? Return within 30 days for a full refund to original payment method (3–5 business days).</div><button class="fs-btn-full">Initiate Return</button></div>
+    </div>
+    <div class="fs-cart-panel">
+      <div class="fs-panel-title">Return Request Form</div>
+      <div class="fs-input-row">
+        <div><label class="fs-auth-label">Order Number</label><input class="fs-input" placeholder="FS2025-08441"></div>
+        <div><label class="fs-auth-label">Item</label><input class="fs-input" placeholder="Floral Wrap Midi Dress"></div>
+      </div>
+      <label class="fs-auth-label">Reason for Return</label>
+      <select class="fs-input" style="margin-bottom:10px"><option>Wrong size received</option><option>Damaged / defective</option><option>Not as described</option><option>Changed my mind</option></select>
+      <label class="fs-auth-label">Additional Comments</label>
+      <textarea class="fs-input" rows="3" placeholder="Describe the issue..."></textarea>
+      <button class="fs-btn-full" style="margin-top:10px">Submit Return Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 16: HELP DESK -->
+<div class="fs-page" id="page-15" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">Help Desk</div>
+    <div class="fs-helpdesk-grid">
+      <div class="fs-help-card"><div class="fs-help-icon">📦</div><div class="fs-help-title">Track Order</div></div>
+      <div class="fs-help-card"><div class="fs-help-icon">🔄</div><div class="fs-help-title">Returns & Exchange</div></div>
+      <div class="fs-help-card"><div class="fs-help-icon">💳</div><div class="fs-help-title">Payment Issues</div></div>
+      <div class="fs-help-card"><div class="fs-help-icon">🏷️</div><div class="fs-help-title">Promo Codes</div></div>
+      <div class="fs-help-card"><div class="fs-help-icon">📐</div><div class="fs-help-title">Size Guide</div></div>
+      <div class="fs-help-card"><div class="fs-help-icon">📞</div><div class="fs-help-title">Call Us</div></div>
+    </div>
+    <div class="fs-two-col">
+      <div class="fs-cart-panel">
+        <div class="fs-panel-title">Send a Message</div>
+        <label class="fs-auth-label">Subject</label>
+        <input class="fs-input" placeholder="Issue with my order" style="margin-bottom:10px">
+        <label class="fs-auth-label">Message</label>
+        <textarea class="fs-input" rows="4" placeholder="Describe your issue..."></textarea>
+        <button class="fs-btn-full" style="margin-top:10px">Send Message</button>
+      </div>
+      <div class="fs-cart-panel">
+        <div class="fs-panel-title">Contact Us</div>
+        <div style="font-size:13px;color:#555;line-height:2">
+          <div>📧 support@fashionstreet.in</div>
+          <div>📞 1800-123-4567 (Toll free)</div>
+          <div>💬 Live chat: 9 AM – 9 PM IST</div>
+          <div>⏱️ Avg response time: 2 hours</div>
+        </div>
+        <div style="margin-top:1rem;padding:12px;background:var(--fs-surface);border-radius:3px;font-size:12px;color:var(--fs-muted)">Our support team operates 7 days a week including public holidays.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 17: CHATBOT -->
+<div class="fs-page" id="page-16" style="display:none">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.5rem">AI Style Assistant</div>
+    <div style="max-width:460px;margin:0 auto">
+      <div style="background:#fff;border:0.5px solid var(--fs-border);border-radius:8px;overflow:hidden">
+        <div class="fs-chatbot-header">
+          <div class="fs-chatbot-dot"></div>
+          <div><div class="fs-chatbot-name">StyleBot by Fashion Street</div><div class="fs-chatbot-sub">Always online · AI-powered</div></div>
+        </div>
+        <div class="fs-chat-msgs" style="min-height:200px">
+          <div class="fs-msg fs-msg-bot">👗 Hi! I'm StyleBot. I can help you find outfits, check sizes, track orders, or answer any questions!</div>
+          <div class="fs-msg fs-msg-user">Can you suggest a dress for a beach wedding?</div>
+          <div class="fs-msg fs-msg-bot">Of course! For a beach wedding, I'd suggest our <strong>Floral Wrap Midi</strong> or a flowy maxi. Want me to filter by your size?</div>
+          <div class="fs-msg fs-msg-user">Yes, size M please</div>
+          <div class="fs-msg fs-msg-bot">Found 12 dresses in size M perfect for a beach wedding! Showing results under ₹5,000. Shall I add a budget filter?</div>
+        </div>
+        <div style="padding:10px;display:flex;gap:6px;flex-wrap:wrap;border-top:0.5px solid var(--fs-border)">
+          <div style="font-size:11px;padding:5px 10px;background:var(--fs-surface);border-radius:12px;cursor:pointer">Track my order</div>
+          <div style="font-size:11px;padding:5px 10px;background:var(--fs-surface);border-radius:12px;cursor:pointer">Size guide</div>
+          <div style="font-size:11px;padding:5px 10px;background:var(--fs-surface);border-radius:12px;cursor:pointer">Today's offers</div>
+        </div>
+        <div class="fs-chat-input">
+          <input placeholder="Ask StyleBot anything...">
+          <button class="fs-chat-send">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer style="background:var(--fs-black);color:rgba(255,255,255,0.5);text-align:center;padding:16px;font-size:11px;letter-spacing:0.5px;margin-top:2rem">
+  © 2025 FASHION STREET · Mumbai, India · 500+ brands · 40+ countries
+</footer>
+</div>
+<script>
+const tabs = document.querySelectorAll('.fs-tab');
+const pages = document.querySelectorAll('.fs-page');
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    pages.forEach(p => p.style.display = 'none');
+    tab.classList.add('active');
+    pages[i].style.display = 'block';
+    tab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  });
+});
+document.querySelectorAll('.fs-toggle').forEach(t => {
+  t.addEventListener('click', () => t.classList.toggle('on'));
+});
+document.querySelectorAll('.fs-pay-method').forEach(m => {
+  m.addEventListener('click', () => {
+    document.querySelectorAll('.fs-pay-method').forEach(x => x.classList.remove('active'));
+    m.classList.add('active');
+  });
+});
+</script>

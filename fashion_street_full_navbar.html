@@ -1,0 +1,600 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.fs-root{font-family:'DM Sans',sans-serif;background:#FAF9F6;color:#0D0D0D;min-height:100vh}
+.fs-topbar{background:#0D0D0D;padding:7px 2rem;display:flex;justify-content:space-between;align-items:center}
+.fs-topbar-text{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.5px}
+.fs-topbar-right{display:flex;gap:1.5rem;font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.3px}
+.fs-topbar-right span{cursor:pointer;transition:.2s}
+.fs-topbar-right span:hover{color:#C9A84C}
+
+.fs-header{background:#fff;border-bottom:0.5px solid rgba(0,0,0,0.08)}
+.fs-header-top{display:flex;align-items:center;justify-content:space-between;padding:14px 2rem;border-bottom:0.5px solid rgba(0,0,0,0.06)}
+.fs-logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#0D0D0D}
+.fs-logo span{color:#C9A84C}
+.fs-search-bar{display:flex;align-items:center;gap:0;flex:1;max-width:380px;margin:0 2rem;border:0.5px solid rgba(0,0,0,0.15);border-radius:2px;overflow:hidden;background:#F5F3EF}
+.fs-search-bar input{border:none;outline:none;padding:9px 14px;font-size:13px;font-family:'DM Sans',sans-serif;background:transparent;flex:1;color:#0D0D0D}
+.fs-search-bar input::placeholder{color:#999}
+.fs-search-bar button{padding:9px 16px;background:#0D0D0D;color:#fff;border:none;font-size:13px;cursor:pointer;letter-spacing:0.3px}
+.fs-header-icons{display:flex;align-items:center;gap:6px}
+.fs-icon-chip{display:flex;align-items:center;gap:6px;padding:7px 12px;border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;cursor:pointer;font-size:12px;color:#0D0D0D;transition:.15s;background:#fff;position:relative}
+.fs-icon-chip:hover{background:#F5F3EF;border-color:rgba(0,0,0,0.2)}
+.fs-icon-chip.active{background:#0D0D0D;color:#fff}
+.fs-ic-emoji{font-size:14px}
+.fs-ic-label{font-weight:500;letter-spacing:0.3px}
+.fs-badge{background:#C9A84C;color:#fff;width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;position:absolute;top:-5px;right:-5px}
+
+.fs-navbar{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;padding:0 2rem;background:#fff}
+.fs-navbar::-webkit-scrollbar{display:none}
+.fs-nav-item{display:flex;align-items:center;gap:5px;padding:0 14px;height:44px;font-size:12px;font-weight:500;letter-spacing:0.3px;cursor:pointer;white-space:nowrap;color:#555;border-bottom:2px solid transparent;transition:.15s;position:relative}
+.fs-nav-item:hover{color:#0D0D0D;background:#FAF9F6}
+.fs-nav-item.active{color:#0D0D0D;border-bottom-color:#C9A84C}
+.fs-nav-item.active .fs-nav-dot{background:#C9A84C}
+.fs-nav-dot{width:4px;height:4px;border-radius:50%;background:#ccc;flex-shrink:0}
+.fs-nav-num{font-size:9px;color:#bbb;font-weight:400;margin-right:1px}
+.fs-nav-badge{background:#C9A84C;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:2px}
+.fs-nav-new{background:#0D0D0D;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:3px;letter-spacing:0.3px}
+
+.fs-offer-strip{background:#C9A84C;padding:9px;text-align:center;font-size:11px;font-weight:500;letter-spacing:1.5px;color:#fff}
+.fs-hero{display:grid;grid-template-columns:1fr 1fr;min-height:380px}
+.fs-hero-left{background:#0D0D0D;padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center}
+.fs-hero-eyebrow{font-size:10px;letter-spacing:4px;color:#C9A84C;text-transform:uppercase;margin-bottom:1rem}
+.fs-hero-h1{font-family:'Playfair Display',serif;font-size:40px;line-height:1.15;color:#fff;margin-bottom:1.25rem}
+.fs-hero-h1 em{color:#C9A84C;font-style:italic}
+.fs-hero-sub{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:2rem;max-width:340px}
+.fs-btn-row{display:flex;gap:10px}
+.fs-btn{padding:11px 22px;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:0.5px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.fs-btn-gold{background:#C9A84C;color:#fff}
+.fs-btn-outline{background:transparent;color:#fff;border:0.5px solid rgba(255,255,255,0.25)}
+.fs-hero-right{background:#E8D5C4;display:flex;align-items:center;justify-content:center;position:relative}
+.fs-hero-img{width:160px;height:240px;background:rgba(255,255,255,0.3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:56px;border:0.5px solid rgba(255,255,255,0.4)}
+.fs-hero-pill{position:absolute;top:1.5rem;right:1.5rem;background:#fff;padding:7px 14px;border-radius:2px;font-size:11px;font-weight:500;color:#0D0D0D}
+.fs-cats-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:1.5rem 2rem;background:#F5F3EF}
+.fs-cat{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:3px;padding:1rem 0.5rem;text-align:center;cursor:pointer;transition:.15s}
+.fs-cat:hover{border-color:#C9A84C}
+.fs-cat-icon{font-size:22px;margin-bottom:5px}
+.fs-cat-name{font-size:11px;font-weight:500;letter-spacing:0.3px;color:#0D0D0D}
+.fs-products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:1.5rem 2rem}
+.fs-product-card{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:3px;overflow:hidden;cursor:pointer}
+.fs-product-img{height:160px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.fs-wl-btn{position:absolute;top:8px;right:8px;width:26px;height:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:0.5px solid rgba(0,0,0,0.1)}
+.fs-product-info{padding:10px 12px}
+.fs-product-brand{font-size:10px;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.fs-product-name{font-size:12px;font-weight:500;margin-bottom:5px;line-height:1.4;color:#0D0D0D}
+.fs-price-row{display:flex;align-items:center;gap:6px}
+.fs-price{font-size:14px;font-weight:700;color:#0D0D0D}
+.fs-price-old{font-size:11px;color:#aaa;text-decoration:line-through}
+.fs-disc{font-size:10px;color:#2A7C3F;font-weight:500}
+.fs-stars{font-size:10px;color:#C9A84C;margin-top:3px}
+.fs-section-header{display:flex;align-items:baseline;justify-content:space-between;padding:0 2rem;margin:0.5rem 0}
+.fs-section-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#0D0D0D}
+.fs-see-all{font-size:11px;color:#C9A84C;cursor:pointer;letter-spacing:0.3px}
+footer{background:#0D0D0D;color:rgba(255,255,255,0.4);text-align:center;padding:14px;font-size:10px;letter-spacing:0.8px}
+
+.fs-page{display:none}
+.fs-page.visible{display:block}
+
+.fs-section{padding:1.5rem 2rem}
+.fs-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fs-panel{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:3px;padding:1.25rem}
+.fs-panel-title{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid rgba(0,0,0,0.08);color:#0D0D0D}
+.fs-input{width:100%;padding:9px 12px;border:0.5px solid rgba(0,0,0,0.12);border-radius:2px;font-size:12px;font-family:'DM Sans',sans-serif;background:#F5F3EF;color:#0D0D0D;outline:none;margin-bottom:8px}
+.fs-input:focus{border-color:#C9A84C}
+.fs-btn-full{width:100%;padding:11px;background:#0D0D0D;color:#fff;border:none;border-radius:2px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;margin-top:8px}
+.fs-surface{background:#F5F3EF}
+</style>
+
+<h2 class="sr-only">Fashion Street — full navigation bar with all 17 menu items visible, plus interactive page content below.</h2>
+
+<div class="fs-root">
+
+<div class="fs-topbar">
+  <div class="fs-topbar-text">✦ FREE SHIPPING above ₹999 · Easy 30-day returns</div>
+  <div class="fs-topbar-right">
+    <span>Track Order</span>
+    <span>Help Desk</span>
+    <span>English ▾</span>
+    <span>INR ₹ ▾</span>
+  </div>
+</div>
+
+<div class="fs-header">
+  <div class="fs-header-top">
+    <div class="fs-logo">FASHION<span>STREET</span></div>
+    <div class="fs-search-bar">
+      <input placeholder="Search brands, products, categories...">
+      <button>Search</button>
+    </div>
+    <div class="fs-header-icons">
+      <div class="fs-icon-chip" id="chip-wishlist">
+        <span class="fs-ic-emoji">♡</span>
+        <span class="fs-ic-label">Wishlist</span>
+        <span class="fs-badge">3</span>
+      </div>
+      <div class="fs-icon-chip" id="chip-cart">
+        <span class="fs-ic-emoji">🛒</span>
+        <span class="fs-ic-label">Cart</span>
+        <span class="fs-badge">2</span>
+      </div>
+      <div class="fs-icon-chip" id="chip-profile">
+        <span class="fs-ic-emoji">👤</span>
+        <span class="fs-ic-label">Account</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="fs-navbar" id="fs-navbar">
+    <div class="fs-nav-item active" data-page="home">
+      <span class="fs-nav-dot"></span>
+      <span>Home</span>
+    </div>
+    <div class="fs-nav-item" data-page="about">
+      <span class="fs-nav-dot"></span>
+      <span>About</span>
+    </div>
+    <div class="fs-nav-item" data-page="services">
+      <span class="fs-nav-dot"></span>
+      <span>Services</span>
+    </div>
+    <div class="fs-nav-item" data-page="global">
+      <span class="fs-nav-dot"></span>
+      <span>Global</span>
+    </div>
+    <div class="fs-nav-item" data-page="categories">
+      <span class="fs-nav-dot"></span>
+      <span>Categories</span>
+    </div>
+    <div class="fs-nav-item" data-page="cart">
+      <span class="fs-nav-dot"></span>
+      <span>Cart</span>
+      <span class="fs-nav-badge">2</span>
+    </div>
+    <div class="fs-nav-item" data-page="wishlist">
+      <span class="fs-nav-dot"></span>
+      <span>Wishlist</span>
+      <span class="fs-nav-badge">3</span>
+    </div>
+    <div class="fs-nav-item" data-page="payment">
+      <span class="fs-nav-dot"></span>
+      <span>Payment</span>
+    </div>
+    <div class="fs-nav-item" data-page="order">
+      <span class="fs-nav-dot"></span>
+      <span>Order Status</span>
+    </div>
+    <div class="fs-nav-item" data-page="reviews">
+      <span class="fs-nav-dot"></span>
+      <span>Reviews</span>
+    </div>
+    <div class="fs-nav-item" data-page="profile">
+      <span class="fs-nav-dot"></span>
+      <span>My Profile</span>
+    </div>
+    <div class="fs-nav-item" data-page="settings">
+      <span class="fs-nav-dot"></span>
+      <span>Settings</span>
+    </div>
+    <div class="fs-nav-item" data-page="offers">
+      <span class="fs-nav-dot"></span>
+      <span>Offers</span>
+      <span class="fs-nav-new">HOT</span>
+    </div>
+    <div class="fs-nav-item" data-page="login">
+      <span class="fs-nav-dot"></span>
+      <span>Login / Register</span>
+    </div>
+    <div class="fs-nav-item" data-page="returns">
+      <span class="fs-nav-dot"></span>
+      <span>Exchange / Return</span>
+    </div>
+    <div class="fs-nav-item" data-page="helpdesk">
+      <span class="fs-nav-dot"></span>
+      <span>Help Desk</span>
+    </div>
+    <div class="fs-nav-item" data-page="chatbot">
+      <span class="fs-nav-dot"></span>
+      <span>Chatbot</span>
+      <span class="fs-nav-new">AI</span>
+    </div>
+  </nav>
+</div>
+
+<div id="fs-content">
+
+<div class="fs-page visible" id="pg-home">
+  <div class="fs-offer-strip">✦ NEW SEASON 2025 · FREE SHIPPING ABOVE ₹999 · USE: STREETSTYLE ✦</div>
+  <div class="fs-hero">
+    <div class="fs-hero-left">
+      <div class="fs-hero-eyebrow">New Season 2025</div>
+      <h1 class="fs-hero-h1">Street Style,<br><em>Elevated.</em></h1>
+      <p class="fs-hero-sub">500+ brands. Curated looks from sidewalk chic to runway. Delivered to 40+ countries.</p>
+      <div class="fs-btn-row">
+        <button class="fs-btn fs-btn-gold">Shop Now</button>
+        <button class="fs-btn fs-btn-outline">Explore Looks</button>
+      </div>
+    </div>
+    <div class="fs-hero-right">
+      <div class="fs-hero-img">👗</div>
+      <div class="fs-hero-pill">🔥 Trending Today</div>
+    </div>
+  </div>
+  <div class="fs-cats-row">
+    <div class="fs-cat"><div class="fs-cat-icon">👗</div><div class="fs-cat-name">Dresses</div></div>
+    <div class="fs-cat"><div class="fs-cat-icon">👔</div><div class="fs-cat-name">Men's Wear</div></div>
+    <div class="fs-cat"><div class="fs-cat-icon">👟</div><div class="fs-cat-name">Footwear</div></div>
+    <div class="fs-cat"><div class="fs-cat-icon">👜</div><div class="fs-cat-name">Bags</div></div>
+    <div class="fs-cat"><div class="fs-cat-icon">💍</div><div class="fs-cat-name">Jewellery</div></div>
+    <div class="fs-cat"><div class="fs-cat-icon">🧢</div><div class="fs-cat-name">Accessories</div></div>
+  </div>
+  <div class="fs-section-header" style="margin-top:1.25rem"><div class="fs-section-title">Trending Now</div><div class="fs-see-all">See all →</div></div>
+  <div class="fs-products">
+    <div class="fs-product-card"><div class="fs-product-img">👗<div class="fs-wl-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Zara</div><div class="fs-product-name">Floral Wrap Midi Dress</div><div class="fs-price-row"><span class="fs-price">₹2,499</span><span class="fs-price-old">₹3,999</span><span class="fs-disc">38% off</span></div><div class="fs-stars">★★★★☆ (124)</div></div></div>
+    <div class="fs-product-card"><div class="fs-product-img">👟<div class="fs-wl-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">Nike</div><div class="fs-product-name">Air Max Street Runner</div><div class="fs-price-row"><span class="fs-price">₹7,999</span><span class="fs-price-old">₹9,500</span><span class="fs-disc">16% off</span></div><div class="fs-stars">★★★★★ (289)</div></div></div>
+    <div class="fs-product-card"><div class="fs-product-img">👜<div class="fs-wl-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Coach</div><div class="fs-product-name">Leather Crossbody Bag</div><div class="fs-price-row"><span class="fs-price">₹12,499</span><span class="fs-price-old">₹15,000</span><span class="fs-disc">17% off</span></div><div class="fs-stars">★★★★☆ (67)</div></div></div>
+    <div class="fs-product-card"><div class="fs-product-img">🧥<div class="fs-wl-btn">♡</div></div><div class="fs-product-info"><div class="fs-product-brand">H&M</div><div class="fs-product-name">Oversized Blazer Coat</div><div class="fs-price-row"><span class="fs-price">₹3,299</span><span class="fs-price-old">₹4,200</span><span class="fs-disc">21% off</span></div><div class="fs-stars">★★★★☆ (53)</div></div></div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-about">
+  <div class="fs-section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+      <div style="height:200px;background:linear-gradient(135deg,#E8D5C4,#C9A84C22);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:60px">🏙️</div>
+      <div>
+        <div class="fs-section-title" style="margin-bottom:1rem">Our Story</div>
+        <p style="font-size:13px;color:#555;line-height:1.8;margin-bottom:0.75rem">Born from a simple belief — great style shouldn't be a privilege. Founded 2019, we curate 500+ brands and deliver to 40+ countries.</p>
+        <p style="font-size:13px;color:#555;line-height:1.8">Our 200+ fashion enthusiasts handpick every collection, from Mumbai's fashion lanes to Paris boulevards.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:1.25rem;text-align:center">
+          <div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#C9A84C">500+</div><div style="font-size:11px;color:#888">Brands</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#C9A84C">2M+</div><div style="font-size:11px;color:#888">Customers</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#C9A84C">40+</div><div style="font-size:11px;color:#888">Countries</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-services">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Our Services</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">🚚</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Express Delivery</div><div style="font-size:12px;color:#666;line-height:1.6">Same-day in 15 cities. Next-day to 100+ cities.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">🎁</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Gift Wrapping</div><div style="font-size:12px;color:#666;line-height:1.6">Premium packaging with personalised message card.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">👗</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Style Consultation</div><div style="font-size:12px;color:#666;line-height:1.6">1-on-1 video session with a personal fashion stylist.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">📐</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Size Guarantee</div><div style="font-size:12px;color:#666;line-height:1.6">AI sizing with free first exchange.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">🛡️</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Authenticity Seal</div><div style="font-size:12px;color:#666;line-height:1.6">Every luxury item verified with NFC tag.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">♻️</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Sustainable Fashion</div><div style="font-size:12px;color:#666;line-height:1.6">Eco brands and carbon-neutral delivery.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">💳</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Buy Now Pay Later</div><div style="font-size:12px;color:#666;line-height:1.6">0% EMI on 3/6/12 months via 10+ banks.</div></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">📦</div><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:#0D0D0D">Easy Returns</div><div style="font-size:12px;color:#666;line-height:1.6">30-day hassle-free returns with doorstep pickup.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-global">
+  <div class="fs-section">
+    <div class="fs-section-header" style="padding:0;margin-bottom:1.25rem"><div class="fs-section-title">Global Services</div><div class="fs-see-all">40+ countries →</div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇮🇳</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">India (Home)</div><div style="font-size:11px;color:#888;margin-top:2px">Same-day · Free above ₹999</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Fastest</div></div></div>
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇬🇧</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">United Kingdom</div><div style="font-size:11px;color:#888;margin-top:2px">3–5 days · Free above £50</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Available</div></div></div>
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇺🇸</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">United States</div><div style="font-size:11px;color:#888;margin-top:2px">4–7 days · Free above $60</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Available</div></div></div>
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇦🇪</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">UAE</div><div style="font-size:11px;color:#888;margin-top:2px">2–3 days · Free above AED 150</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Express</div></div></div>
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇸🇬</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Singapore</div><div style="font-size:11px;color:#888;margin-top:2px">2–4 days · Free above SGD 80</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Available</div></div></div>
+      <div class="fs-panel" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:26px">🇦🇺</div><div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Australia</div><div style="font-size:11px;color:#888;margin-top:2px">5–8 days · Free above AUD 100</div><div style="margin-top:6px;font-size:10px;background:#EEF8F2;color:#2A7C3F;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:500">Available</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-categories">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">All Categories</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:1.5rem">
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">👗</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Women's Clothing</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">👔</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Men's Wear</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">👶</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Kids Fashion</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">👟</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Footwear</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">👜</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Bags & Purses</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">💍</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Jewellery</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">🕶️</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Eyewear</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer"><div style="font-size:30px;margin-bottom:8px">🧴</div><div style="font-size:13px;font-weight:500;color:#0D0D0D">Beauty & Care</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-cart">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Shopping Cart (2 items)</div>
+    <div class="fs-two-col">
+      <div class="fs-panel">
+        <div class="fs-panel-title">Your Items</div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:0.5px solid rgba(0,0,0,0.08);align-items:center">
+          <div style="width:50px;height:58px;background:#F5F3EF;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👗</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#0D0D0D">Floral Wrap Midi Dress</div><div style="font-size:11px;color:#888;margin-top:2px">Size: M · Blush Pink</div></div>
+          <div style="font-size:14px;font-weight:700;color:#0D0D0D">₹2,499</div>
+        </div>
+        <div style="display:flex;gap:12px;padding:12px 0;align-items:center">
+          <div style="width:50px;height:58px;background:#F5F3EF;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👟</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#0D0D0D">Air Max Street Runner</div><div style="font-size:11px;color:#888;margin-top:2px">Size: 8 · White/Black</div></div>
+          <div style="font-size:14px;font-weight:700;color:#0D0D0D">₹7,999</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:0.75rem;border-top:0.5px solid rgba(0,0,0,0.08)"><span style="font-size:12px;color:#888">Subtotal</span><span style="font-size:17px;font-weight:700;color:#0D0D0D">₹10,498</span></div>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-title">Order Summary</div>
+        <div style="font-size:13px">
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><span style="color:#888">Subtotal</span><span style="color:#0D0D0D">₹10,498</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><span style="color:#888">Delivery</span><span style="color:#2A7C3F">FREE</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="font-weight:500;color:#0D0D0D">Total</span><span style="font-size:17px;font-weight:700;color:#0D0D0D">₹10,498</span></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px"><input class="fs-input" placeholder="Coupon code" style="flex:1;margin:0"><button style="padding:9px 14px;background:#C9A84C;color:#fff;border:none;border-radius:2px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">Apply</button></div>
+        <button class="fs-btn-full">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-wishlist">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Wishlist (3 items)</div>
+    <div class="fs-products" style="padding:0">
+      <div class="fs-product-card"><div class="fs-product-img">👜<div class="fs-wl-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Coach</div><div class="fs-product-name">Leather Crossbody Bag</div><div class="fs-price-row"><span class="fs-price">₹12,499</span></div><button class="fs-btn-full" style="padding:8px;font-size:11px;margin-top:8px">Add to Cart</button></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">🧥<div class="fs-wl-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">H&M</div><div class="fs-product-name">Oversized Blazer Coat</div><div class="fs-price-row"><span class="fs-price">₹3,299</span><span class="fs-price-old">₹4,200</span></div><button class="fs-btn-full" style="padding:8px;font-size:11px;margin-top:8px">Add to Cart</button></div></div>
+      <div class="fs-product-card"><div class="fs-product-img">💍<div class="fs-wl-btn">❤️</div></div><div class="fs-product-info"><div class="fs-product-brand">Accessorize</div><div class="fs-product-name">Gold Layered Necklace</div><div class="fs-price-row"><span class="fs-price">₹1,599</span></div><button class="fs-btn-full" style="padding:8px;font-size:11px;margin-top:8px">Add to Cart</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-payment">
+  <div class="fs-section">
+    <div class="fs-two-col">
+      <div class="fs-panel">
+        <div class="fs-panel-title">Payment Method</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem" id="pay-methods">
+          <div class="pay-m" style="border:1.5px solid #C9A84C;background:#FDF8EE;border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;font-weight:500;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">💳</div>Credit Card</div>
+          <div class="pay-m" style="border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">📱</div>UPI</div>
+          <div class="pay-m" style="border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">🏦</div>Net Banking</div>
+          <div class="pay-m" style="border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">💰</div>Wallets</div>
+          <div class="pay-m" style="border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">🛒</div>Buy Now</div>
+          <div class="pay-m" style="border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;padding:9px;text-align:center;cursor:pointer;font-size:11px;color:#0D0D0D"><div style="font-size:18px;margin-bottom:3px">📦</div>COD</div>
+        </div>
+        <input class="fs-input" placeholder="1234  5678  9012  3456">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input class="fs-input" placeholder="MM / YY"><input class="fs-input" placeholder="CVV •••"></div>
+        <input class="fs-input" placeholder="Name on Card">
+        <button class="fs-btn-full">Pay ₹9,998 Securely 🔒</button>
+        <div style="text-align:center;font-size:11px;color:#888;margin-top:8px">256-bit SSL · RBI compliant</div>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-title">Order Summary</div>
+        <div style="font-size:12px"><div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);color:#0D0D0D"><span>Floral Wrap Midi Dress</span><span>₹2,499</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);color:#0D0D0D"><span>Air Max Street Runner</span><span>₹7,999</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;font-weight:500;color:#0D0D0D"><span>Total</span><span style="font-size:16px;font-weight:700">₹9,998</span></div></div>
+        <div style="margin-top:1rem;font-size:13px;color:#555;background:#F5F3EF;padding:12px;border-radius:2px;line-height:1.7">🏠 Priya Sharma<br>402, Shivam Heights, Andheri West<br>Mumbai 400053<br><span style="font-size:11px;color:#C9A84C;cursor:pointer">Change address →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-order">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Order #FS2025-08441</div>
+    <div class="fs-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem"><div><div style="font-size:11px;color:#888">Placed 2 May 2025</div><div style="font-size:13px;font-weight:500;margin-top:2px;color:#0D0D0D">Estimated arrival: 5 May 2025</div></div><div style="background:#EEF8F2;color:#2A7C3F;padding:5px 12px;border-radius:2px;font-size:11px;font-weight:500">In Transit</div></div>
+      <div style="display:flex;align-items:center;margin-bottom:1.5rem">
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#C9A84C;border:2px solid #C9A84C;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:10px;color:#888;margin-top:4px;text-align:center">Ordered</div></div>
+        <div style="flex:1;height:1.5px;background:#C9A84C;margin-top:-14px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#C9A84C;border:2px solid #C9A84C;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:10px;color:#888;margin-top:4px;text-align:center">Confirmed</div></div>
+        <div style="flex:1;height:1.5px;background:#C9A84C;margin-top:-14px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#C9A84C;border:2px solid #C9A84C;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:10px;color:#888;margin-top:4px;text-align:center">Packed</div></div>
+        <div style="flex:1;height:1.5px;background:#C9A84C;margin-top:-14px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#0D0D0D;border:2px solid #0D0D0D;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">4</div><div style="font-size:10px;color:#0D0D0D;font-weight:500;margin-top:4px;text-align:center">In Transit</div></div>
+        <div style="flex:1;height:1.5px;background:rgba(0,0,0,0.1);margin-top:-14px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,0.15);color:#ccc;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">5</div><div style="font-size:10px;color:#ccc;margin-top:4px;text-align:center">Delivered</div></div>
+      </div>
+      <div style="font-size:12px;color:#555;background:#F5F3EF;padding:10px 12px;border-radius:2px">📍 Currently at <strong style="color:#0D0D0D">Delhivery Hub, Andheri East</strong> — out for delivery today.</div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-reviews">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Customer Reviews</div>
+    <div style="display:flex;gap:24px;margin-bottom:1.5rem;align-items:center">
+      <div style="text-align:center;flex-shrink:0"><div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#C9A84C">4.7</div><div style="font-size:16px;color:#C9A84C">★★★★★</div><div style="font-size:11px;color:#888;margin-top:3px">12,483 reviews</div></div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#0D0D0D"><span style="min-width:28px">5 ★</span><div style="flex:1;height:5px;background:#F5F3EF;border-radius:2px"><div style="width:72%;height:100%;background:#C9A84C;border-radius:2px"></div></div><span style="color:#888">72%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#0D0D0D"><span style="min-width:28px">4 ★</span><div style="flex:1;height:5px;background:#F5F3EF;border-radius:2px"><div style="width:18%;height:100%;background:#C9A84C;border-radius:2px"></div></div><span style="color:#888">18%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#0D0D0D"><span style="min-width:28px">3 ★</span><div style="flex:1;height:5px;background:#F5F3EF;border-radius:2px"><div style="width:6%;height:100%;background:#C9A84C;border-radius:2px"></div></div><span style="color:#888">6%</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#0D0D0D"><span style="min-width:28px">1-2★</span><div style="flex:1;height:5px;background:#F5F3EF;border-radius:2px"><div style="width:4%;height:100%;background:#E24B4A;border-radius:2px"></div></div><span style="color:#888">4%</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="fs-panel"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:#EEF8F2;color:#2A7C3F;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0">PS</div><div><div style="font-size:12px;font-weight:500;color:#0D0D0D">Priya Sharma</div><div style="font-size:10px;color:#C9A84C">★★★★★ · 28 Apr</div></div></div><div style="font-size:12px;color:#555;line-height:1.6">Exactly as pictured! Great fabric, perfect fit. Delivery in just 2 days!</div></div>
+      <div class="fs-panel"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:#E6F1FB;color:#185FA5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0">RK</div><div><div style="font-size:12px;font-weight:500;color:#0D0D0D">Rohit Kumar</div><div style="font-size:10px;color:#C9A84C">★★★★☆ · 25 Apr</div></div></div><div style="font-size:12px;color:#555;line-height:1.6">Easy checkout, authentic Nike shoes, packed beautifully. Will shop again.</div></div>
+      <div class="fs-panel"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:#FBEAF0;color:#993556;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0">AM</div><div><div style="font-size:12px;font-weight:500;color:#0D0D0D">Ananya Mehta</div><div style="font-size:10px;color:#C9A84C">★★★★★ · 22 Apr</div></div></div><div style="font-size:12px;color:#555;line-height:1.6">Unique pieces I couldn't find elsewhere. The chatbot helped me pick the right size!</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-profile">
+  <div class="fs-section">
+    <div style="display:grid;grid-template-columns:190px 1fr;gap:14px">
+      <div class="fs-panel" style="text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#E8D5C4,#D4A5B5);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px">👩</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;color:#0D0D0D">Priya Sharma</div>
+        <div style="font-size:11px;color:#888;margin:3px 0 1rem">priya@email.com</div>
+        <div style="font-size:11px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.08);color:#555"><strong style="color:#0D0D0D">12</strong> Orders</div>
+        <div style="font-size:11px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.08);color:#555"><strong style="color:#0D0D0D">Gold</strong> Member</div>
+        <div style="font-size:11px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.08);color:#555"><strong style="color:#0D0D0D">2,400</strong> Style Points</div>
+        <button class="fs-btn-full" style="font-size:11px;padding:8px">Edit Profile</button>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-title">Recent Orders</div>
+        <div style="font-size:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><div><div style="font-weight:500;color:#0D0D0D">#FS2025-08441</div><div style="color:#888;margin-top:1px">2 May · 2 items</div></div><div style="background:#EEF8F2;color:#2A7C3F;padding:4px 10px;border-radius:2px;font-size:10px;font-weight:500">In Transit</div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><div><div style="font-weight:500;color:#0D0D0D">#FS2025-07202</div><div style="color:#888;margin-top:1px">14 Apr · 1 item</div></div><div style="background:#E6F1FB;color:#185FA5;padding:4px 10px;border-radius:2px;font-size:10px;font-weight:500">Delivered</div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0"><div><div style="font-weight:500;color:#0D0D0D">#FS2025-05810</div><div style="color:#888;margin-top:1px">28 Mar · 3 items</div></div><div style="background:#E6F1FB;color:#185FA5;padding:4px 10px;border-radius:2px;font-size:10px;font-weight:500">Delivered</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-settings">
+  <div class="fs-section">
+    <div style="display:grid;grid-template-columns:190px 1fr;gap:14px">
+      <div class="fs-panel" style="text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#E8D5C4,#D4A5B5);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px">👩</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;color:#0D0D0D">Priya Sharma</div>
+        <div style="font-size:11px;color:#888;margin-top:3px">priya@email.com</div>
+        <div style="margin-top:1rem;text-align:left;font-size:12px"><div style="padding:8px 0;font-weight:500;border-bottom:0.5px solid rgba(0,0,0,0.08);cursor:pointer;color:#0D0D0D">Account Settings</div><div style="padding:8px 0;color:#888;border-bottom:0.5px solid rgba(0,0,0,0.08);cursor:pointer">Notifications</div><div style="padding:8px 0;color:#888;cursor:pointer">Logout</div></div>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-title">Account Settings</div>
+        <div style="font-size:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><div><div style="font-weight:500;color:#0D0D0D">Email Notifications</div><div style="color:#888;margin-top:2px">Order updates and promotions</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><div><div style="font-weight:500;color:#0D0D0D">SMS Alerts</div><div style="color:#888;margin-top:2px">Delivery and shipping updates</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)"><div><div style="font-weight:500;color:#0D0D0D">Two-Factor Authentication</div><div style="color:#888;margin-top:2px">Extra security on login</div></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0"><div><div style="font-weight:500;color:#0D0D0D">AI Style Recommendations</div><div style="color:#888;margin-top:2px">Personalised picks based on history</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-offers">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Deals & Offers</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem">
+      <div style="background:#0D0D0D;color:#fff;border-radius:3px;padding:1.25rem;position:relative;overflow:hidden"><div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#C9A84C">40%</div><div style="font-size:13px;font-weight:500;margin-bottom:3px">End of Season Sale</div><div style="font-size:11px;color:rgba(255,255,255,0.5)">All summer dresses and co-ords</div><div style="margin-top:12px;font-size:10px;background:rgba(255,255,255,0.08);padding:5px 10px;border-radius:2px;letter-spacing:1px;display:inline-block">USE: SEASON40</div></div>
+      <div style="background:#0D0D0D;color:#fff;border-radius:3px;padding:1.25rem"><div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#C9A84C">₹500</div><div style="font-size:13px;font-weight:500;margin-bottom:3px">First Order Discount</div><div style="font-size:11px;color:rgba(255,255,255,0.5)">Flat ₹500 off your first purchase</div><div style="margin-top:12px;font-size:10px;background:rgba(255,255,255,0.08);padding:5px 10px;border-radius:2px;letter-spacing:1px;display:inline-block">USE: WELCOME500</div></div>
+      <div style="background:#0D0D0D;color:#fff;border-radius:3px;padding:1.25rem"><div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#C9A84C">BOGO</div><div style="font-size:13px;font-weight:500;margin-bottom:3px">Buy 1 Get 1 Free</div><div style="font-size:11px;color:rgba(255,255,255,0.5)">All accessories this weekend only</div><div style="margin-top:12px;font-size:10px;background:rgba(255,255,255,0.08);padding:5px 10px;border-radius:2px;letter-spacing:1px;display:inline-block">USE: BOGO25</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-login">
+  <div class="fs-section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="fs-panel">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;color:#0D0D0D;margin-bottom:4px">Welcome Back</div>
+        <div style="font-size:12px;color:#888;margin-bottom:1.25rem">Sign in to your Fashion Street account</div>
+        <label style="font-size:10px;font-weight:500;letter-spacing:0.5px;margin-bottom:5px;display:block;color:#555">EMAIL ADDRESS</label>
+        <input class="fs-input" type="email" placeholder="priya@email.com">
+        <label style="font-size:10px;font-weight:500;letter-spacing:0.5px;margin-bottom:5px;display:block;color:#555">PASSWORD</label>
+        <input class="fs-input" type="password" placeholder="Enter your password">
+        <button class="fs-btn-full">Sign In</button>
+        <div style="text-align:center;margin-top:10px;font-size:11px;color:#C9A84C;cursor:pointer">Forgot password?</div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button style="flex:1;padding:9px;border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;font-size:11px;cursor:pointer;background:#fff;font-family:'DM Sans',sans-serif;color:#0D0D0D">G Google</button><button style="flex:1;padding:9px;border:0.5px solid rgba(0,0,0,0.1);border-radius:2px;font-size:11px;cursor:pointer;background:#fff;font-family:'DM Sans',sans-serif;color:#0D0D0D">f Facebook</button></div>
+      </div>
+      <div class="fs-panel">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;color:#0D0D0D;margin-bottom:4px">Create Account</div>
+        <div style="font-size:12px;color:#888;margin-bottom:1.25rem">Join for exclusive access and style points</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input class="fs-input" placeholder="First Name"><input class="fs-input" placeholder="Last Name"></div>
+        <input class="fs-input" type="email" placeholder="Email address">
+        <input class="fs-input" placeholder="+91 98765 43210">
+        <input class="fs-input" type="password" placeholder="Create a strong password">
+        <button class="fs-btn-full">Create My Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-returns">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Exchange & Returns</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem">
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">🔄</div><div style="font-size:14px;font-weight:500;margin-bottom:5px;color:#0D0D0D">Exchange</div><div style="font-size:12px;color:#666;line-height:1.6;margin-bottom:1rem">Wrong size? Exchange free within 30 days. We pick up and redeliver.</div><button class="fs-btn-full">Initiate Exchange</button></div>
+      <div class="fs-panel"><div style="font-size:26px;margin-bottom:8px">↩️</div><div style="font-size:14px;font-weight:500;margin-bottom:5px;color:#0D0D0D">Return & Refund</div><div style="font-size:12px;color:#666;line-height:1.6;margin-bottom:1rem">Return within 30 days for full refund to original payment in 3–5 days.</div><button class="fs-btn-full">Initiate Return</button></div>
+    </div>
+    <div class="fs-panel">
+      <div class="fs-panel-title">Return Request Form</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input class="fs-input" placeholder="Order Number e.g. FS2025-08441"><input class="fs-input" placeholder="Item Name"></div>
+      <select class="fs-input"><option>Wrong size received</option><option>Damaged / defective</option><option>Not as described</option><option>Changed my mind</option></select>
+      <textarea class="fs-input" rows="3" placeholder="Describe the issue..."></textarea>
+      <button class="fs-btn-full">Submit Return Request</button>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-helpdesk">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">Help Desk</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:1.5rem">
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">📦</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Track Order</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">🔄</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Returns</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">💳</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Payment</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">🏷️</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Promo Codes</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">📐</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Size Guide</div></div>
+      <div class="fs-panel" style="text-align:center;cursor:pointer;padding:1rem 0.5rem"><div style="font-size:22px;margin-bottom:6px">📞</div><div style="font-size:11px;font-weight:500;color:#0D0D0D">Call Us</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="fs-panel"><div class="fs-panel-title">Send a Message</div><input class="fs-input" placeholder="Subject"><textarea class="fs-input" rows="4" placeholder="Describe your issue..."></textarea><button class="fs-btn-full">Send Message</button></div>
+      <div class="fs-panel"><div class="fs-panel-title">Contact Us</div><div style="font-size:12px;color:#555;line-height:2.2">📧 support@fashionstreet.in<br>📞 1800-123-4567 (Toll free)<br>💬 Live chat: 9 AM – 9 PM IST<br>⏱️ Avg response: 2 hours</div><div style="margin-top:1rem;padding:10px;background:#F5F3EF;border-radius:2px;font-size:11px;color:#888">Support team operates 7 days a week including public holidays.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-page" id="pg-chatbot">
+  <div class="fs-section">
+    <div class="fs-section-title" style="margin-bottom:1.25rem">AI Style Assistant — StyleBot</div>
+    <div style="max-width:440px;margin:0 auto;background:#fff;border:0.5px solid rgba(0,0,0,0.1);border-radius:6px;overflow:hidden">
+      <div style="background:#0D0D0D;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:8px;height:8px;background:#4CAF50;border-radius:50%"></div><div><div style="font-size:13px;color:#fff;font-weight:500">StyleBot</div><div style="font-size:10px;color:rgba(255,255,255,0.5)">AI-powered · Always online</div></div></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:8px;min-height:180px">
+        <div style="max-width:85%;padding:9px 12px;background:#F5F3EF;border-radius:3px;font-size:12px;line-height:1.6;color:#0D0D0D">👗 Hi! I'm StyleBot. I can help you find outfits, check sizes, track orders, or answer any questions!</div>
+        <div style="max-width:85%;align-self:flex-end;padding:9px 12px;background:#0D0D0D;color:#fff;border-radius:3px;font-size:12px;line-height:1.6">Can you suggest a dress for a beach wedding?</div>
+        <div style="max-width:85%;padding:9px 12px;background:#F5F3EF;border-radius:3px;font-size:12px;line-height:1.6;color:#0D0D0D">Of course! For a beach wedding I'd suggest the Floral Wrap Midi or a flowy maxi. Want me to filter by your size?</div>
+      </div>
+      <div style="padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;border-top:0.5px solid rgba(0,0,0,0.06)">
+        <div style="font-size:10px;padding:5px 10px;background:#F5F3EF;border-radius:10px;cursor:pointer;color:#0D0D0D">Track my order</div>
+        <div style="font-size:10px;padding:5px 10px;background:#F5F3EF;border-radius:10px;cursor:pointer;color:#0D0D0D">Size guide</div>
+        <div style="font-size:10px;padding:5px 10px;background:#F5F3EF;border-radius:10px;cursor:pointer;color:#0D0D0D">Today's offers</div>
+      </div>
+      <div style="display:flex;border-top:0.5px solid rgba(0,0,0,0.08)"><input style="flex:1;padding:10px 12px;border:none;font-size:12px;font-family:'DM Sans',sans-serif;background:#fff;color:#0D0D0D;outline:none" placeholder="Ask StyleBot anything..."><button style="padding:10px 14px;background:#C9A84C;color:#fff;border:none;cursor:pointer;font-size:13px">→</button></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>© 2025 FASHION STREET · MUMBAI, INDIA · 500+ BRANDS · 40+ COUNTRIES</footer>
+</div>
+
+<style>
+.tgl{width:36px;height:19px;background:#ddd;border-radius:9px;position:relative;cursor:pointer;flex-shrink:0;transition:.2s}
+.tgl.on{background:#C9A84C}
+.tgl::after{content:'';position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+.tgl.on::after{left:19px}
+</style>
+<script>
+const navItems = document.querySelectorAll('.fs-nav-item');
+const pages = {
+  home:'pg-home',about:'pg-about',services:'pg-services',global:'pg-global',
+  categories:'pg-categories',cart:'pg-cart',wishlist:'pg-wishlist',payment:'pg-payment',
+  order:'pg-order',reviews:'pg-reviews',profile:'pg-profile',settings:'pg-settings',
+  offers:'pg-offers',login:'pg-login',returns:'pg-returns',helpdesk:'pg-helpdesk',chatbot:'pg-chatbot'
+};
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const key = item.dataset.page;
+    navItems.forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    item.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    Object.values(pages).forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.classList.remove('visible');
+    });
+    const target = document.getElementById(pages[key]);
+    if(target) target.classList.add('visible');
+  });
+});
+document.getElementById('chip-cart').addEventListener('click', () => {
+  document.querySelector('[data-page="cart"]').click();
+});
+document.getElementById('chip-wishlist').addEventListener('click', () => {
+  document.querySelector('[data-page="wishlist"]').click();
+});
+document.getElementById('chip-profile').addEventListener('click', () => {
+  document.querySelector('[data-page="profile"]').click();
+});
+document.querySelectorAll('.pay-m').forEach(m => {
+  m.addEventListener('click', () => {
+    document.querySelectorAll('.pay-m').forEach(x => {
+      x.style.border='0.5px solid rgba(0,0,0,0.1)';x.style.background='';
+    });
+    m.style.border='1.5px solid #C9A84C';m.style.background='#FDF8EE';
+  });
+});
+</script>
